@@ -19,6 +19,7 @@
 - SolidStart から Nuxt.js への翻訳（JSX → Vue テンプレート、Signal → Ref）
 - Meta 生成機構を Nuxt に合わせた上で適用（Solid JSX → Vue テンプレート、SiteMeta コンポーネント → siteMeta ファイル、MetaTags コンポーネント → useHead）
 - Shiki コードの色付け実行を useAsyncData() でビルド時に生成、クライアント時の実行なし
+- Performance タブで、トップアクセス・リンク遷移・戻る進む遷移の LCP を計測
 
 ## Replaced Festival Repositories
 
@@ -34,6 +35,7 @@
 
 - [同一サイトの 9 フレームワークパターンでのリプレイス祭](https://wings.hatenablog.com/entry/replaceFestival)
 - [Meta 生成機構祭](https://wings.hatenablog.com/entry/metaFestival)
+- [Astro の MPA / SPA で Performance タブでの数値に差は出るだろうか](https://wings.hatenablog.com/entry/AstroMPAvSPA)
 
 ## Folder Map
 

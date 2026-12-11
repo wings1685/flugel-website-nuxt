@@ -1,30 +1,31 @@
 <script setup lang="ts">
 	import { Section } from "./";
 	import { Icon } from "../Utils";
-	import type { AsSection, AsLink } from "@/_global/types/components";
 	import type { IconProps } from "../Utils/Icon.vue";
-	import type { HTMLAttributes } from "vue";
 
 	type Props = {
 		mini?: boolean;
 		isDark?: boolean;
 		href?: string;
-	} & ( ({ as?: 'div'; } & /* @vue-ignore */ HTMLAttributes) | ({ as: 'section'; } & /* @vue-ignore */ AsSection) | ( { as: 'a'; } & /* @vue-ignore */ AsLink & {
+	} & ({ as?: 'div'; }
+	| { as: 'section'; }
+	| ({
+		as: 'a';
 		href: string;
 		icon?: IconProps['type'];
-		target?: '_blank';
-	}) );
-	const props = defineProps<Props>();
+	}));
+	defineOptions({ inheritAttrs: false });
+	defineProps<Props>();
 </script>
 <template>
-	<NuxtLink v-if="props.as === 'a'" :href="props.href" :target="props.target ?? ''" :class="[ 'glass mini is_dark', props.class ?? '' ]">
+	<NuxtLink v-if="as === 'a'" v-bind="$attrs" :href="href" :class="[ 'glass mini is_dark', $attrs.class ?? '' ]">
 		<slot />
-		<Icon v-if="props.icon" :type="props.icon" />
+		<Icon v-if="icon" :type="icon" />
 	</NuxtLink>
-	<Section v-else-if="props.as === 'section'" :class="[ 'glass', { mini: props.mini, is_dark: props.isDark }, props.class ?? '' ]">
+	<Section v-else-if="as === 'section'" v-bind="$attrs" :class="[ 'glass', { mini: mini, is_dark: isDark }, $attrs.class ?? '' ]">
 		<slot />
 	</Section>
-	<div v-else :class="[ 'glass', { mini: props.mini, is_dark: props.isDark }, props.class ?? '' ]">
+	<div v-else v-bind="$attrs" :class="[ 'glass', { mini: mini, is_dark: isDark }, $attrs.class ?? '' ]">
 		<slot />
 	</div>
 </template>

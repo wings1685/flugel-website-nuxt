@@ -1,16 +1,16 @@
 <script setup lang="ts">
 	import { Icon } from "../Utils/index.ts";
 	import type { IconProps } from "../Utils/Icon.vue";
-	import type { HAttributes } from "@/_global/types/components";
 
-	type Props = /* @vue-ignore */ HAttributes & {
+	type Props = {
 		icon: IconProps['type'];
 	};
-	const props = defineProps<Props>();
+	defineOptions({ inheritAttrs: false });
+	defineProps<Props>();
 </script>
 <template>
 	<h1 class="page_title">
-		<Icon :type="props.icon" />
+		<Icon :type="icon" />
 		<span>
 			<slot />
 		</span>

@@ -1,41 +1,51 @@
 export const codes = {
-	icon: `
-const icons = {
-  home: 'house',
-  ...
-  arrow: 'circle-right',
-  code: 'code',
-} as const;
-export type Icons = keyof typeof icons;
+	icon: `<script setup lang="ts">
+  const icons = {
+    home: 'house',
+    rss: 'square-rss',
+    lock: 'lock',
+    desktop: 'desktop',
+    folder: 'folder-open',
+    tab: 'up-right-from-square',
+    arrow: 'circle-right',
+    code: 'code',
+  } as const;
+  type Icons = keyof typeof icons;
 
-export type Props = {
-  type: Icons;
-}
+  export type IconProps = {
+    type: Icons;
+  };
 
-export default function Icon(props: DeepGuard<Props>) {
-  return (
-    &lt;i class={ \`icon fa-solid fa-\${icons[props.type]}\` }&gt;&lt;/i&gt;
-  )
-}`,
-	pageTitle: `
-type IconProps = Pick<ComponentProps<typeof Icon>, 'type'>;
-type Props = HAttributes & {
-  icon: IconProps['type'];
-};
-
-export default function PageTitle(props: DeepGuard<Props>) {
-  return (
-    &lt;h1 class="page_title"&lt;
-      &lt;Icon type={ props.icon } /&lt;
-      &lt;span&lt;{ props.children }&lt;/span&lt;
-    &lt;/h1&lt;
-  )
-}`,
-	types: `
-export type Directions = 'left' | 'center' | 'right' | 'justify';
+  defineProps<IconProps>();
+</script>
+<template>
+  <i :class="\`icon fa-solid fa-\${icons[type]}\`"></i>
+</template>`,
+	types: `export type Directions = 'left' | 'center' | 'right' | 'justify';
 export type Sizes = 'small' | 'medium' | 'large' | 'extrasmall' | 'extralarge' | 'none';`,
+	pageTitle: `<script setup lang="ts">
+  import { Icon } from "../Utils/index.ts";
+  import type { IconProps } from "../Utils/Icon.vue";
+
+  type Props = {
+    icon: IconProps['type'];
+  };
+  defineOptions({ inheritAttrs: false });
+  defineProps<Props>();
+</script>
+<template>
+  <h1 class="page_title">
+    <Icon :type="icon" />
+    <span>
+      <slot />
+    </span>
+  </h1>
+</template>
+<style lang="sass">
+  @use "./PageTitle.sass"
+</style>`,
 	group: `
-type Props = DivAttributes & {
+type Props = {
   direction?: Directions;
   marginSize?: Extract<Sizes, 'small' | 'medium' | 'large' | 'none'>;
 }`

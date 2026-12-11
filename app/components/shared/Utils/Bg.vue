@@ -4,8 +4,9 @@
 	import { useStore } from "@/_global/piquo";
 	import type { Months } from "@/_global/lib/shared";
 
-	const currentMonth = ref<Months>();
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
+
+	const currentMonth = ref<Months>();
 
 	const elBg = useTemplateRef('elBg');
 	const imagePath = '/images/bg/';

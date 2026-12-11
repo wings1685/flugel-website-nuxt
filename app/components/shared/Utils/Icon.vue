@@ -15,8 +15,8 @@
 		type: Icons;
 	};
 
-	const props = defineProps<IconProps>();
+	defineProps<IconProps>();
 </script>
 <template>
-	<i :class="`icon fa-solid fa-${icons[props.type]}`"></i>
+	<i :class="`icon fa-solid fa-${icons[type]}`"></i>
 </template>

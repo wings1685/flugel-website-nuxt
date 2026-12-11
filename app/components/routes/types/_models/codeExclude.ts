@@ -1,11 +1,15 @@
 export const codes = {
-	glass: `
-type IconProps = Pick&lt;ComponentProps&lt;typeof Icon&gt;, 'type'&gt;;
-type Props = {
+	glass: `type Props = {
   mini?: boolean;
   isDark?: boolean;
-} & ( | AsDiv | AsSection | ( AsLink & {
+  href?: string;
+} & ({ as?: 'div'; }
+| { as: 'section'; }
+| ({
+  as: 'a';
   href: string;
   icon?: IconProps['type'];
-}) );`
+}));
+defineOptions({ inheritAttrs: false });
+defineProps<Props>();`
 } as const;

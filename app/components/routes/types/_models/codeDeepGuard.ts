@@ -5,8 +5,7 @@ export type DeepGuard<T> = {
     ? DeepGuard<T[K]>
   : T[K];
 };`,
-	glass: `
-export default function Glass(props: DeepGuard<Props>) {
-  ...
-}`
+	siteMeta: `export const buildSiteMeta = (props?: DeepGuard<MetaProps>) => {
+  return buildMeta({ ...props ?? {}, globData, pageData })
+};`
 } as const;

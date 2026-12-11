@@ -1,10 +1,9 @@
 <script setup lang="ts">
-	import type { SectionAttributes } from "@/_global/types/components";
-
-	const props = defineProps</* @vue-ignore */ SectionAttributes>();
+	defineOptions({ inheritAttrs: false });
+	defineProps();
 </script>
 <template>
-	<section :class="[ 'section', props.class ]">
+	<section :class="[ 'section', $attrs.class ]">
 		<slot />
 	</section>
 </template>

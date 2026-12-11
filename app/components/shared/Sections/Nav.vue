@@ -6,9 +6,7 @@
 
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
 
-	const handleClick = (e: Event, key: Months) => {
-		e.preventDefault();
-
+	const handleClick = (key: Months) => {
 		if (selectedMonth()) return;
 
 		setSelectedMonth(key);
@@ -16,7 +14,7 @@
 </script>
 <template>
 	<nav class="wrapper">
-		<Glass v-for="[key, name] of Object.entries(monthData)" as="div" mini isDark @click="(e) => handleClick(e, key)" class="btn_nav" data-testid="btnNav">{{ name }}</Glass>
+		<Glass v-for="[key, name] of Object.entries(monthData)" mini isDark @click="() => handleClick(key)" class="btn_nav" data-testid="btnNav">{{ name }}</Glass>
 	</nav>
 </template>
 <style lang="sass">

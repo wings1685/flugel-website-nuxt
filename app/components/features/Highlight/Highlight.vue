@@ -3,7 +3,7 @@
 		code: string;
 		filename?: string;
 	};
-	const { code, filename} = defineProps<Props>();
+	defineProps<Props>();
 </script>
 <template>
 	<div class="code_highlight">

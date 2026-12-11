@@ -1,10 +1,9 @@
 <script setup lang="ts">
-	import type { UListAttributes } from "@/_global/types/components";
-
-	const props = defineProps</* @vue-ignore */ UListAttributes>();
+	defineOptions({ inheritAttrs: false });
+	defineProps();
 </script>
 <template>
-	<ul v-bind="props" :class="[ 'vertical_list', props.class ]">
+	<ul v-bind="$attrs" :class="[ 'vertical_list', $attrs.class ]">
 		<slot />
 	</ul>
 </template>
